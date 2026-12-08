@@ -1,0 +1,12 @@
+{
+  "name": "boodschappenbespaarder",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Gratis boodschappenaanbiedingen vergelijken voor Apeldoorn",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
