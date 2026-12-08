@@ -1,6 +1,7 @@
 const http = require("http");
 const fs = require("fs");
 const path = require("path");
+const zlib = require("zlib");
 
 const PORT = process.env.PORT || 3000;
 const ROOT = path.join(__dirname, "public");
@@ -78,6 +79,15 @@ http.createServer(async (req,res)=>{
   const full = path.join(ROOT,file);
   if (!full.startsWith(ROOT)) {res.writeHead(403);return res.end("Forbidden");}
   fs.readFile(full,(err,buf)=>{
+    if (err && file === "index.html") {
+      return fs.readFile(path.join(ROOT,"index.html.gz.b64"),(assetErr,encoded)=>{
+        if(assetErr){res.writeHead(404);return res.end("Not found");}
+        zlib.gunzip(Buffer.from(encoded.toString("utf8"),"base64"),(decodeErr,html)=>{
+          if(decodeErr){res.writeHead(500);return res.end("Could not decode web interface");}
+          res.writeHead(200,{"Content-Type":"text/html; charset=utf-8"});res.end(html);
+        });
+      });
+    }
     if(err){res.writeHead(404);return res.end("Not found");}
     const ext=path.extname(full);
     const type={".html":"text/html; charset=utf-8",".css":"text/css",".js":"text/javascript",".json":"application/json"}[ext]||"application/octet-stream";
