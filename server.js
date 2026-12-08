@@ -93,4 +93,4 @@ http.createServer(async (req,res)=>{
     const type={".html":"text/html; charset=utf-8",".css":"text/css",".js":"text/javascript",".json":"application/json"}[ext]||"application/octet-stream";
     res.writeHead(200,{"Content-Type":type});res.end(buf);
   });
-}).listen(PORT,()=>console.log(`BoodschappenBespaarder draait op http://localhost:${PORT}`));
+}).listen(PORT,"0.0.0.0",()=>console.log(`BoodschappenBespaarder draait op http://localhost:${PORT}`));
